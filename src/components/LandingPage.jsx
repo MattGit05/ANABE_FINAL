@@ -1,62 +1,69 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import "./LandingPage.css";
+import { useNavigate } from "react-router-dom";
 
-const LandingPage = () => {
+export default function LandingPage() {
   const navigate = useNavigate();
 
   return (
     <div className="landing-container">
-      {/* Hero Section */}
-      <div className="landing-hero">
-        <div className="landing-content">
-          <h1 className="landing-title">Conference Expense Planner</h1>
-          <p className="landing-subtitle">
-            Plan your next conference effortlessly — select rooms, meals, and add-ons
-            to get an instant, accurate cost summary.
-          </p>
-          <button className="landing-button" onClick={() => navigate("/planner")}>
-            Get Started
+      <header className="header">
+        <h2 className="logo">Eventify</h2>
+        <div className="nav-buttons">
+          <button className="btn-login" onClick={() => navigate("/login")}>
+            Login
+          </button>
+          <button className="btn-signup" onClick={() => navigate("/signup")}>
+            Sign Up
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* Three Cards Section */}
-      <section className="cards-section">
-        <h2 className="cards-title">What You Can Do Inside</h2>
-        <div className="cards-container">
-          <div className="card">
-            <div className="card-icon">🏢</div>
-            <h3>Venue Selection</h3>
-            <p>
-              Choose from multiple rooms and halls based on capacity and event type. 
-              Easily match your venue to your needs.
-            </p>
+      <section className="hero">
+        <h1>Plan Events Effortlessly With Eventify</h1>
+        <p>
+          Organize events, manage schedules, chat with users, and generate
+          QR-coded entries — all in one powerful platform.
+        </p>
+        <button className="cta" onClick={() => navigate("/planner")}>
+          Get Started
+        </button>
+      </section>
+
+      <section className="features">
+        <h2>Why Choose Eventify?</h2>
+
+        <div className="feature-list">
+          <div className="feature-box">
+            <h3>📅 Smart Event Management</h3>
+            <p>Create, update, and manage events easily.</p>
           </div>
 
-          <div className="card">
-            <div className="card-icon">🍽️</div>
-            <h3>Meals & Catering</h3>
-            <p>
-              Plan buffet meals, snack packs, or beverage options for your guests, 
-              making catering easy and customizable.
-            </p>
+          <div className="feature-box">
+            <h3>💬 Real-Time Messaging</h3>
+            <p>Chat with participants instantly.</p>
           </div>
 
-          <div className="card">
-            <div className="card-icon">💰</div>
-            <h3>Expense Summary</h3>
-            <p>
-              Get a clear, instant breakdown of all costs including rooms, meals, 
-              and add-ons. Keep your budget under control effortlessly.
-            </p>
+          <div className="feature-box">
+            <h3>🎟 QR Code Check-In</h3>
+            <p>Auto-generate QR codes for attendance.</p>
+          </div>
+
+          <div className="feature-box">
+            <h3>📊 Analytics Dashboard</h3>
+            <p>View insights & participant trends.</p>
+          </div>
+
+          <div className="feature-box">
+            <h3>🔒 Secure & Reliable</h3>
+            <p>Safe authentication and data protection.</p>
           </div>
         </div>
       </section>
 
-      <div className="landing-bg-overlay"></div>
+      <footer className="footer">
+        <p>© 2025 Eventify — Advanced Event Planner</p>
+      </footer>
     </div>
   );
-};
-
-export default LandingPage;
+}

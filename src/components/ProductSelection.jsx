@@ -8,6 +8,8 @@ const rooms = [
   { id: 4, name: "Large Meeting Room", capacity: 10, price: 1000, img: "/images/Large-room.png" },
   { id: 5, name: "Small Meeting Room", capacity: 5, price: 800, img: "/images/Small-room.png" },
   { id: 6, name: "Small Meeting Room", capacity: 7, price: 800, img: "/images/Brain-storming.png" },
+  { id: 6, name: "Small Meeting Room", capacity: 7, price: 800, img: "/images/Brain-storming.png" },
+  { id: 6, name: "Small Meeting Room", capacity: 7, price: 800, img: "/images/Brain-storming.png" },
 ];
 
 const addOns = [
@@ -104,81 +106,65 @@ const ProductSelection = ({ onNext }) => {
         </button>
       </div>
 
-      {/* Add-ons Modal */}
       {activeModal === "addons" && (
-        <div className="summary-modal">
-          <div className="modal-content carousel-modal">
-            <h2>Add-ons</h2>
+  <div className="summary-modal">
+    <div className="modal-content grid-modal">
+      <h2>Add-ons</h2>
 
-            <div className="carousel-container">
-              <button className="carousel-btn left" onClick={() => prevItem(addOns, currentAddonIndex, setCurrentAddonIndex)}>
-                &lt;
-              </button>
-
-              <div className="carousel-item">
-                <img src={addOns[currentAddonIndex].img} alt={addOns[currentAddonIndex].name} />
-                <div className="modal-details">
-                  <h4>{addOns[currentAddonIndex].name}</h4>
-                  <p>₱{addOns[currentAddonIndex].price}</p>
-                  <div className="modal-qty-controls">
-                    <button onClick={() => handleDecrement(addOns[currentAddonIndex].id, setAddonsQty)}>-</button>
-                    <span>{addonsQty[addOns[currentAddonIndex].id] || 0}</span>
-                    <button onClick={() => handleIncrement(addOns[currentAddonIndex].id, setAddonsQty)}>+</button>
-                  </div>
-                </div>
-              </div>
-
-              <button className="carousel-btn right" onClick={() => nextItem(addOns, currentAddonIndex, setCurrentAddonIndex)}>
-                &gt;
-              </button>
+      <div className="grid-container">
+        {addOns.map((a) => (
+          <div key={a.id} className="grid-card">
+            <img src={a.img} alt={a.name} />
+            <h4>{a.name}</h4>
+            <p>₱{a.price}</p>
+            <div className="modal-qty-controls">
+              <button onClick={() => handleDecrement(a.id, setAddonsQty)}>-</button>
+              <span>{addonsQty[a.id] || 0}</span>
+              <button onClick={() => handleIncrement(a.id, setAddonsQty)}>+</button>
             </div>
-
-            <div className="modal-total">
-              <h3>Total Add-ons Cost: ₱{totalAddOns.toLocaleString()}</h3>
-            </div>
-
-            <button onClick={() => setActiveModal(null)}>Close</button>
           </div>
-        </div>
-      )}
+        ))}
+      </div>
 
-      {/* Meals Modal */}
-      {activeModal === "meals" && (
-        <div className="summary-modal">
-          <div className="modal-content carousel-modal">
-            <h2>Meals</h2>
+      <div className="modal-total">
+        <h3>Total Add-ons Cost: ₱{totalAddOns.toLocaleString()}</h3>
+      </div>
 
-            <div className="carousel-container">
-              <button className="carousel-btn left" onClick={() => prevItem(meals, currentMealIndex, setCurrentMealIndex)}>
-                &lt;
-              </button>
+      <button onClick={() => setActiveModal(null)} className="close-btn">Close</button>
+    </div>
+  </div>
+)}
 
-              <div className="carousel-item">
-                <img src={meals[currentMealIndex].img} alt={meals[currentMealIndex].name} />
-                <div className="modal-details">
-                  <h4>{meals[currentMealIndex].name}</h4>
-                  <p>₱{meals[currentMealIndex].price}</p>
-                  <div className="modal-qty-controls">
-                    <button onClick={() => handleDecrement(meals[currentMealIndex].id, setMealsQty)}>-</button>
-                    <span>{mealsQty[meals[currentMealIndex].id] || 0}</span>
-                    <button onClick={() => handleIncrement(meals[currentMealIndex].id, setMealsQty)}>+</button>
-                  </div>
-                </div>
-              </div>
 
-              <button className="carousel-btn right" onClick={() => nextItem(meals, currentMealIndex, setCurrentMealIndex)}>
-                &gt;
-              </button>
+     {activeModal === "meals" && (
+  <div className="summary-modal">
+    <div className="modal-content grid-modal">
+      <h2>Meals</h2>
+
+      <div className="grid-container">
+        {meals.map((m) => (
+          <div key={m.id} className="grid-card">
+            <img src={m.img} alt={m.name} />
+            <h4>{m.name}</h4>
+            <p>₱{m.price}</p>
+            <div className="modal-qty-controls">
+              <button onClick={() => handleDecrement(m.id, setMealsQty)}>-</button>
+              <span>{mealsQty[m.id] || 0}</span>
+              <button onClick={() => handleIncrement(m.id, setMealsQty)}>+</button>
             </div>
-
-            <div className="modal-total">
-              <h3>Total Meals Cost: ₱{totalMeals.toLocaleString()}</h3>
-            </div>
-
-            <button onClick={() => setActiveModal(null)}>Close</button>
           </div>
-        </div>
-      )}
+        ))}
+      </div>
+
+      <div className="modal-total">
+        <h3>Total Meals Cost: ₱{totalMeals.toLocaleString()}</h3>
+      </div>
+
+      <button onClick={() => setActiveModal(null)} className="close-btn">Close</button>
+    </div>
+  </div>
+)}
+
 
       {/* Details Modal stays the same */}
       {activeModal === "details" && (
